@@ -3,50 +3,199 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Web App</title>
-  <!-- ใช้ Tailwind CSS แบบ CDN เพื่อให้แต่งสวยได้ง่ายในอนาคต -->
+  <title>MyEvaluation — ระบบแสดงข้อมูลสรุปผล</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-50 text-slate-800 min-h-screen">
 
-  <div class="bg-white p-6 rounded-xl shadow-md w-full max-w-md">
-    <h1 class="text-2xl font-bold text-gray-800 mb-2">ระบบประเมินผล (MyEvaluation)</h1>
-    <p class="text-gray-500 text-sm mb-6">เวอร์ชันทดสอบระบบ — พร้อมรันออนไลน์แล้ว</p>
+  <!-- แถบหัวข้อด้านบน -->
+  <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-block bg-white/20 text-xs font-medium px-3 py-1 rounded-full mb-2 backdrop-blur-sm">
+            อัปเดตล่าสุด: ธันวาคม 2026
+          </span>
+          <h1 id="pageTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">แดชบอร์ดแสดงข้อมูลสรุปผล</h1>
+          <p id="pageSubtitle" class="text-blue-100 text-sm sm:text-base mt-1">ภาพรวมข้อมูล สถิติ และรายการอัปเดตทั้งหมด</p>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <form id="evalForm" class="space-y-4">
-      <div>
-        <label class="block text-sm font-medium text-gray-700">ชื่อผู้ประเมิน</label>
-        <input type="text" id="username" required placeholder="กรอกชื่อของคุณ"
-          class="mt-1 w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+  <main class="max-w-6xl mx-auto px-4 -mt-6 pb-12 space-y-6">
+
+    <!-- การ์ดสรุปตัวเลขสำคัญ (KPI Cards) -->
+    <section id="statsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></section>
+
+    <!-- กล่องค้นหาและตารางแสดงข้อมูล -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-800">รายการข้อมูลทั้งหมด</h2>
+          <p class="text-xs text-slate-400 mt-0.5">พิมพ์คำค้นหาหรือเลือกหมวดหมู่เพื่อกรองข้อมูล</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <!-- ตัวกรองหมวดหมู่ -->
+          <select id="categoryFilter" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="ALL">ทุกหมวดหมู่</option>
+          </select>
+
+          <!-- ช่องค้นหา -->
+          <input type="text" id="searchInput" placeholder="ค้นหาชื่อ หรือรายละเอียด..."
+            class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-gray-700">ความคิดเห็น / ข้อเสนอแนะ</label>
-        <textarea id="comment" rows="3" required placeholder="พิมพ์ข้อความที่นี่..."
-          class="mt-1 w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+      <!-- ตารางข้อมูล -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
+              <th class="py-3.5 px-6 font-medium">รายการ / หัวข้อ</th>
+              <th class="py-3.5 px-6 font-medium">หมวดหมู่</th>
+              <th class="py-3.5 px-6 font-medium">รายละเอียด</th>
+              <th class="py-3.5 px-6 font-medium">สถานะ</th>
+              <th class="py-3.5 px-6 font-medium text-right">คะแนน / ค่า</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
       </div>
 
-      <button type="submit"
-        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-medium">
-        ส่งข้อมูล
-      </button>
-    </form>
+      <!-- แสดงเมื่อไม่พบข้อมูล -->
+      <div id="emptyState" class="hidden py-12 text-center text-slate-400 text-sm">
+        ไม่พบข้อมูลที่ตรงกับการค้นหา
+      </div>
+    </section>
 
-    <div id="result" class="mt-4 hidden p-3 bg-green-50 text-green-700 rounded-lg text-sm"></div>
-  </div>
+  </main>
 
   <script>
-    document.getElementById('evalForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('username').value;
-      const comment = document.getElementById('comment').value;
+    // ==========================================
+    // 1. แก้ไขข้อมูลของคุณในส่วนนี้ได้เลยครับ
+    // ==========================================
+    const DATA = {
+      title: "แดชบอร์ดแสดงข้อมูล (MyEvaluation)",
+      subtitle: "ระบบแสดงผลข้อมูลภาพรวมแบบออนไลน์",
       
-      const resultBox = document.getElementById('result');
-      resultBox.textContent = `บันทึกข้อมูลของ "${name}" เรียบร้อยแล้ว!`;
-      resultBox.classList.remove('hidden');
-      this.reset();
-    });
-  </script>
+      // การ์ดสรุป 3 ช่องด้านบน
+      stats: [
+        { label: "รายการทั้งหมด", value: "4 รายการ", sub: "ข้อมูลอัปเดตล่าสุด", color: "text-blue-600" },
+        { label: "คะแนนเฉลี่ยรวม", value: "4.8 / 5.0", sub: "อยู่ในเกณฑ์ดีมาก", color: "text-emerald-600" },
+        { label: "สถานะระบบ", value: "ออนไลน์", sub: "พร้อมใช้งาน 100%", color: "text-indigo-600" }
+      ],
 
+      // รายการข้อมูลในตาราง (เพิ่ม/ลบ/แก้ไขได้ตามต้องการ)
+      items: [
+        {
+          name: "โครงการพัฒนาเว็บไซต์เวอร์ชัน 1",
+          category: "งานพัฒนา",
+          detail: "ออกแบบหน้าแสดงผลและอัปโหลดขึ้น GitHub Pages",
+          status: "เสร็จสมบูรณ์",
+          statusColor: "bg-emerald-100 text-emerald-700",
+          score: "98%"
+        },
+        {
+          name: "แบบประเมินความพึงพอใจรอบที่ 1",
+          category: "ประเมินผล",
+          detail: "รวบรวมความคิดเห็นจากผู้ใช้งานกลุ่มทดลอง",
+          status: "กำลังดำเนินการ",
+          statusColor: "bg-amber-100 text-amber-700",
+          score: "85%"
+        },
+        {
+          name: "ระบบฐานข้อมูลและรายงานผล",
+          category: "ระบบหลังบ้าน",
+          detail: "เตรียมเชื่อมต่อข้อมูลจาก Google Sheets",
+          status: "รอดำเนินการ",
+          statusColor: "bg-slate-100 text-slate-600",
+          score: "-"
+        },
+        {
+          name: "การปรับแต่งหน้าตา UI/UX",
+          category: "ออกแบบ",
+          detail: "ปรับสีสันและรองรับการเปิดดูบนหน้าจอมือถือ",
+          status: "เสร็จสมบูรณ์",
+          statusColor: "bg-emerald-100 text-emerald-700",
+          score: "95%"
+        }
+      ]
+    };
+
+    // ==========================================
+    // 2. ส่วนประมวลผลแสดงหน้าเว็บ (ไม่ต้องแก้ไข)
+    // ==========================================
+    document.getElementById('pageTitle').textContent = DATA.title;
+    document.getElementById('pageSubtitle').textContent = DATA.subtitle;
+
+    // สร้างการ์ดสรุปด้านบน
+    const statsContainer = document.getElementById('statsContainer');
+    DATA.stats.forEach(stat => {
+      statsContainer.innerHTML += `
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
+          <p class="text-xs font-medium text-slate-400">${stat.label}</p>
+          <p class="text-2xl font-bold ${stat.color} mt-1">${stat.value}</p>
+          <p class="text-xs text-slate-400 mt-1">${stat.sub}</p>
+        </div>
+      `;
+    });
+
+    // สร้างตัวเลือกหมวดหมู่
+    const categoryFilter = document.getElementById('categoryFilter');
+    const categories = [...new Set(DATA.items.map(item => item.category))];
+    categories.forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      categoryFilter.appendChild(opt);
+    });
+
+    // ฟังก์ชันแสดงตารางข้อมูล
+    function renderTable() {
+      const keyword = document.getElementById('searchInput').value.toLowerCase();
+      const selectedCat = categoryFilter.value;
+      const tbody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = DATA.items.filter(item => {
+        const matchCat = selectedCat === 'ALL' || item.category === selectedCat;
+        const matchText = item.name.toLowerCase().includes(keyword) || item.detail.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(item => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-4 px-6 font-medium text-slate-800">${item.name}</td>
+            <td class="py-4 px-6">
+              <span class="px-2.5 py-1 bg-blue-50 text-blue-600 rounded-lg text-xs font-medium">${item.category}</span>
+            </td>
+            <td class="py-4 px-6 text-slate-500">${item.detail}</td>
+            <td class="py-4 px-6">
+              <span class="px-2.5 py-1 ${item.statusColor} rounded-full text-xs font-medium">${item.status}</span>
+            </td>
+            <td class="py-4 px-6 text-right font-semibold text-slate-700">${item.score}</td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    categoryFilter.addEventListener('change', renderTable);
+    renderTable();
+  </script>
 </body>
 </html>
