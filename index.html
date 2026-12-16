@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web App</title>
+  <!-- ใช้ Tailwind CSS แบบ CDN เพื่อให้แต่งสวยได้ง่ายในอนาคต -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white p-6 rounded-xl shadow-md w-full max-w-md">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">ระบบประเมินผล (MyEvaluation)</h1>
+    <p class="text-gray-500 text-sm mb-6">เวอร์ชันทดสอบระบบ — พร้อมรันออนไลน์แล้ว</p>
+
+    <form id="evalForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">ชื่อผู้ประเมิน</label>
+        <input type="text" id="username" required placeholder="กรอกชื่อของคุณ"
+          class="mt-1 w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">ความคิดเห็น / ข้อเสนอแนะ</label>
+        <textarea id="comment" rows="3" required placeholder="พิมพ์ข้อความที่นี่..."
+          class="mt-1 w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+      </div>
+
+      <button type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-medium">
+        ส่งข้อมูล
+      </button>
+    </form>
+
+    <div id="result" class="mt-4 hidden p-3 bg-green-50 text-green-700 rounded-lg text-sm"></div>
+  </div>
+
+  <script>
+    document.getElementById('evalForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('username').value;
+      const comment = document.getElementById('comment').value;
+      
+      const resultBox = document.getElementById('result');
+      resultBox.textContent = `บันทึกข้อมูลของ "${name}" เรียบร้อยแล้ว!`;
+      resultBox.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
