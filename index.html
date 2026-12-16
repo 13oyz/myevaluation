@@ -63,4 +63,302 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-animate {
-      animation: modalPop 0.45s cubic-bezier(0.1
+      animation: modalPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Image Smooth Zoom */
+    .card-img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .store-card:hover .card-img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- Top Minimal Navbar -->
+  <nav class="sticky top-0 z-40 apple-glass border-b border-black/[0.05]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-12 flex items-center justify-between text-xs font-medium text-[#1D1D1F]/80">
+      <div class="flex items-center gap-6">
+        <a href="#" class="font-bold text-sm text-[#1D1D1F] tracking-tight flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5l-10-5V17l10 5 10-5V4.5l-10 5z"/></svg>
+          MyEvaluation
+        </a>
+        <button onclick="filterCategory('ALL')" class="hover:text-[#1D1D1F] transition hidden sm:inline">ภาพรวม</button>
+        <button onclick="filterCategory('ดีไซน์')" class="hover:text-[#1D1D1F] transition hidden sm:inline">ดีไซน์</button>
+        <button onclick="filterCategory('ประสิทธิภาพ')" class="hover:text-[#1D1D1F] transition hidden sm:inline">ประสิทธิภาพ</button>
+        <button onclick="filterCategory('ระบบข้อมูล')" class="hover:text-[#1D1D1F] transition hidden sm:inline">ระบบข้อมูล</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] text-[#6E6E73] tabular-nums">อัปเดตปี 2026</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Title (เอกลักษณ์หน้า Apple Store) -->
+  <header class="max-w-7xl mx-auto px-5 sm:px-10 pt-12 sm:pt-16 pb-8 reveal">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] text-[#1D1D1F]">
+        ศูนย์รวมข้อมูล. <span class="text-[#6E6E73]">วิธีที่ดีที่สุดในการติดตามผลลัพธ์ที่คุณภูมิใจ</span>
+      </h1>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="h-10 w-10 rounded-full overflow-hidden border border-black/10">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Profile" class="w-full h-full object-cover">
+        </div>
+        <div class="text-xs">
+          <p class="font-semibold text-[#1D1D1F]">ต้องการดูสรุปภาพรวม?</p>
+          <button onclick="openSummaryModal()" class="text-[#0066CC] hover:underline font-medium">ดูคะแนนเฉลี่ยรวม 88.3% &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Icon Strip (แถบหมวดหมู่พร้อมรูปภาพ) -->
+  <section class="max-w-7xl mx-auto px-5 sm:px-10 py-4 reveal d-1">
+    <div id="categoryStrip" class="flex items-center gap-6 sm:gap-9 overflow-x-auto no-scrollbar py-2"></div>
+  </section>
+
+  <!-- Section 1: Horizontal Carousel (การ์ดเลื่อนแนวนอนสไตล์ Apple Store) -->
+  <section class="pt-8 reveal d-2">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 mb-5 flex items-end justify-between">
+      <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D1D1F]">
+        รายการล่าสุด. <span class="text-[#6E6E73]">ดูความคืบหน้าและคะแนนรายหมวด</span>
+      </h2>
+      <!-- ปุ่มลูกศรเลื่อนซ้าย-ขวา -->
+      <div class="hidden sm:flex items-center gap-2">
+        <button onclick="scrollCarousel(-420)" class="h-9 w-9 rounded-full bg-black/[0.06] hover:bg-black/[0.12] flex items-center justify-center text-[#1D1D1F] transition active:scale-90">
+          &#8249;
+        </button>
+        <button onclick="scrollCarousel(420)" class="h-9 w-9 rounded-full bg-black/[0.06] hover:bg-black/[0.12] flex items-center justify-center text-[#1D1D1F] transition active:scale-90">
+          &#8250;
+        </button>
+      </div>
+    </div>
+
+    <!-- แถบการ์ดเลื่อนแนวนอน -->
+    <div id="carouselContainer" class="flex gap-6 overflow-x-auto no-scrollbar px-5 sm:px-10 lg:px-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pb-8 snap-x snap-mandatory scroll-smooth"></div>
+  </section>
+
+  <!-- Section 2: Quick Metrics Grid (การ์ดสถิติเด่นด้านล่าง) -->
+  <section class="max-w-7xl mx-auto px-5 sm:px-10 pt-6 reveal d-3">
+    <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D1D1F] mb-6">
+      ตัวชี้วัดสำคัญ. <span class="text-[#6E6E73]">ข้อมูลสรุปแบบเรียลไทม์</span>
+    </h2>
+    <div id="metricsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- Interactive Detail Modal (Pop-up เมื่อคลิกที่การ์ด) -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onclick="closeModal(event)">
+    <div class="bg-white rounded-[28px] max-w-xl w-full overflow-hidden shadow-2xl modal-animate relative" onclick="event.stopPropagation()">
+      <button onclick="hideModal()" class="absolute top-4 right-4 z-10 h-8 w-8 rounded-full bg-black/60 text-white flex items-center justify-center text-sm hover:bg-black transition">
+        &#10005;
+      </button>
+      <div class="h-60 w-full bg-slate-100 relative">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="p-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="modalTag" class="text-[11px] font-bold uppercase tracking-wider text-[#0066CC]"></span>
+          <span id="modalScore" class="text-sm font-bold px-3 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] tabular-nums"></span>
+        </div>
+        <h3 id="modalTitle" class="text-2xl font-bold text-[#1D1D1F] tracking-tight"></h3>
+        <p id="modalDesc" class="text-sm text-[#6E6E73] leading-relaxed"></p>
+        
+        <!-- แถบ Progress ใน Modal -->
+        <div class="pt-2">
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span>ระดับความสำเร็จ</span>
+            <span id="modalPercentText" class="tabular-nums"></span>
+          </div>
+          <div class="w-full h-2.5 bg-[#F5F5F7] rounded-full overflow-hidden">
+            <div id="modalBar" class="h-full bg-[#0071E3] rounded-full transition-all duration-700" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. แก้ไขข้อมูลและรูปภาพของคุณในส่วนนี้ได้เลยครับ
+    // ==========================================
+    const STORE_DATA = {
+      categories: [
+        { name: "ทั้งหมด", filter: "ALL", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80" },
+        { name: "ดีไซน์", filter: "ดีไซน์", img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=200&q=80" },
+        { name: "ประสิทธิภาพ", filter: "ประสิทธิภาพ", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=200&q=80" },
+        { name: "ระบบข้อมูล", filter: "ระบบข้อมูล", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=200&q=80" },
+        { name: "ความปลอดภัย", filter: "ความปลอดภัย", img: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=200&q=80" }
+      ],
+
+      // การ์ดใหญ่แบบเลื่อนแนวนอน (สลับธีม light / dark ได้เหมือน Apple Store)
+      cards: [
+        {
+          id: 1,
+          tag: "ดีไซน์ • อัปเดตใหม่",
+          title: "UI/UX สไตล์ Apple Store.",
+          subtitle: "เรียบง่าย ลื่นไหล และรองรับทุกหน้าจอ",
+          score: "94%",
+          percent: 94,
+          theme: "dark", // การ์ดพื้นดำตัวหนังสือขาว
+          img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=85",
+          detail: "ออกแบบด้วยระบบฟอนต์ของ Apple พร้อมแอนิเมชันแบบสปริงและการ์ดเลื่อนแนวนอนที่ตอบสนองทั้งการปัดบนมือถือและคลิกบนคอมพิวเตอร์"
+        },
+        {
+          id: 2,
+          tag: "ประสิทธิภาพ",
+          title: "โหลดไวในเสี้ยววินาที.",
+          subtitle: "คะแนนความเร็วระดับ 91% บนทุกอุปกรณ์",
+          score: "91%",
+          percent: 91,
+          theme: "light", // การ์ดพื้นขาวตัวหนังสือดำ
+          img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85",
+          detail: "ทำงานบนโครงสร้าง Static Web ความเร็วสูง เปิดแสดงผลข้อมูลได้ทันทีโดยไม่ต้องรอโหลดทรัพยากรหนัก"
+        },
+        {
+          id: 3,
+          tag: "ระบบข้อมูล",
+          title: "พร้อมเชื่อมต่อ Google Sheets.",
+          subtitle: "อัปเดตตัวเลขและสถิติแบบอัตโนมัติ",
+          score: "85%",
+          percent: 85,
+          theme: "light",
+          img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+          detail: "รองรับการดึงข้อมูลจากตารางภายนอกมาแสดงผลบนหน้าเว็บแบบเรียลไทม์ แก้ไขข้อมูลในตารางแล้วหน้าเว็บอัปเดตตามทันที"
+        },
+        {
+          id: 4,
+          tag: "ความปลอดภัย",
+          title: "เข้ารหัส HTTPS เต็มรูปแบบ.",
+          subtitle: "ปกป้องการเข้าถึงข้อมูลอย่างมั่นใจ",
+          score: "88%",
+          percent: 88,
+          theme: "dark",
+          img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85",
+          detail: "เปิดใช้งาน Enforce HTTPS ผ่านมาตรฐานความปลอดภัยระดับสากล พร้อมระบบคัดกรองการแสดงผลข้อมูล"
+        }
+      ],
+
+      metrics: [
+        { label: "คะแนนเฉลี่ยรวม", value: "88.3%", sub: "อยู่ในเกณฑ์ดีมาก (A-)", color: "text-[#0066CC]" },
+        { label: "รายการที่ประเมิน", value: "12 หัวข้อ", sub: "ครบถ้วนตามเป้าหมาย", color: "text-[#34C759]" },
+        { label: "ผู้เข้าร่วมประเมิน", value: "24 คน", sub: "ตอบกลับ 100%", color: "text-[#1D1D1F]" },
+        { label: "สถานะเซิร์ฟเวอร์", value: "99.9%", sub: "ออนไลน์ตลอด 24 ชม.", color: "text-[#5856D6]" }
+      ]
+    };
+
+    // ==========================================
+    // 2. ส่วนควบคุมการแสดงผลและ Interactive
+    // ==========================================
+    let currentFilter = "ALL";
+
+    // สร้างแถบหมวดหมู่ด้านบน
+    const categoryStrip = document.getElementById('categoryStrip');
+    STORE_DATA.categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = "group flex flex-col items-center gap-2.5 shrink-0 focus:outline-none";
+      btn.onclick = () => filterCategory(cat.filter);
+      btn.innerHTML = `
+        <div class="h-16 w-24 rounded-2xl overflow-hidden bg-white shadow-sm border border-black/[0.05] group-hover:scale-105 transition duration-300">
+          <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover">
+        </div>
+        <span class="text-xs font-medium text-[#1D1D1F] group-hover:text-[#0066CC] transition">${cat.name}</span>
+      `;
+      categoryStrip.appendChild(btn);
+    });
+
+    // สร้างการ์ดเลื่อนแนวนอน
+    function renderCards() {
+      const container = document.getElementById('carouselContainer');
+      container.innerHTML = '';
+
+      const filtered = STORE_DATA.cards.filter(c => currentFilter === 'ALL' || c.tag.includes(currentFilter));
+
+      filtered.forEach(card => {
+        const isDark = card.theme === 'dark';
+        const el = document.createElement('div');
+        el.className = `store-card snap-start shrink-0 w-[310px] sm:w-[390px] h-[470px] relative overflow-hidden cursor-pointer flex flex-col justify-between ${isDark ? 'bg-[#1D1D1F] text-white' : 'bg-white text-[#1D1D1F]'}`;
+        el.onclick = () => openCardModal(card);
+
+        el.innerHTML = `
+          <div class="p-7 z-10 relative">
+            <p class="text-[11px] font-bold uppercase tracking-wider ${isDark ? 'text-white/60' : 'text-[#6E6E73]'}">${card.tag}</p>
+            <h3 class="text-2xl sm:text-[26px] font-bold tracking-tight mt-1.5 leading-snug">${card.title}</h3>
+            <p class="text-sm mt-1 ${isDark ? 'text-white/80' : 'text-[#1D1D1F]/80'}">${card.subtitle}</p>
+            <p class="text-xs font-semibold mt-3 ${isDark ? 'text-[#2997FF]' : 'text-[#0066CC]'}">คะแนนประเมิน ${card.score} &rsaquo;</p>
+          </div>
+          <div class="h-64 w-full overflow-hidden relative mt-auto">
+            <img src="${card.img}" alt="${card.title}" class="w-full h-full object-cover card-img">
+            <div class="absolute inset-0 bg-gradient-to-t ${isDark ? 'from-[#1D1D1F] via-transparent to-transparent' : 'from-white/20 via-transparent to-transparent'}"></div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function filterCategory(cat) {
+      currentFilter = cat;
+      renderCards();
+    }
+
+    function scrollCarousel(amount) {
+      document.getElementById('carouselContainer').scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    // สร้างการ์ดตัวชี้วัดด้านล่าง
+    const metricsGrid = document.getElementById('metricsGrid');
+    STORE_DATA.metrics.forEach(m => {
+      metricsGrid.innerHTML += `
+        <div class="store-card bg-white p-6">
+          <p class="text-xs font-semibold text-[#6E6E73]">${m.label}</p>
+          <p class="text-3xl font-bold tracking-tight mt-2 tabular-nums ${m.color}">${m.value}</p>
+          <p class="text-xs text-[#86868B] mt-2">${m.sub}</p>
+        </div>
+      `;
+    });
+
+    // จัดการ Modal Pop-up
+    function openCardModal(card) {
+      document.getElementById('modalImg').src = card.img;
+      document.getElementById('modalTag').textContent = card.tag;
+      document.getElementById('modalScore').textContent = `คะแนน ${card.score}`;
+      document.getElementById('modalTitle').textContent = card.title;
+      document.getElementById('modalDesc').textContent = card.detail;
+      document.getElementById('modalPercentText').textContent = card.score;
+      
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setTimeout(() => {
+        document.getElementById('modalBar').style.width = card.percent + '%';
+      }, 100);
+    }
+
+    function openSummaryModal() {
+      openCardModal({
+        tag: "ภาพรวมทั้งหมด • ปี 2026",
+        score: "88.3%",
+        percent: 88.3,
+        title: "สรุปผลการประเมินประจำปี",
+        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85",
+        detail: "ผลการประเมินจากทุกหมวดหมู่รวม 12 รายการ ได้คะแนนเฉลี่ยอยู่ที่ 88.3% ซึ่งอยู่ในเกณฑ์ดีมาก พร้อมสำหรับการนำไปใช้งานจริง"
+      });
+    }
+
+    function hideModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('modalBar').style.width = '0%';
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'detailModal') hideModal();
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
