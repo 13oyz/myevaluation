@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyEvaluation Store — Showcase & Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Sukhumvit Set", "Thonburi", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--apple-font);
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.015em;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* ซ่อน Scrollbar ของแถบเลื่อนแนวนอนแต่ยังเลื่อนด้วยนิ้ว/เมาส์ได้ */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Apple Glass Navbar */
+    .apple-glass {
+      background: rgba(245, 245, 247, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    /* Apple Store Card + Motion Hover */
+    .store-card {
+      border-radius: 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .store-card:hover {
+      transform: scale(1.018) translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.10);
+    }
+
+    /* Motion: Entrance Fade Up */
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(28px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: slideUpFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .d-1 { animation-delay: 0.1s; }
+    .d-2 { animation-delay: 0.2s; }
+    .d-3 { animation-delay: 0.3s; }
+
+    /* Modal Spring Animation */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalPop 0.45s cubic-bezier(0.1
