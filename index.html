@@ -3,49 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyEvaluation — Analytics</title>
+  <title>MyEvaluation — Analytics & Showcase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* ตั้งค่าฟอนต์ระบบของ Apple (San Francisco สำหรับอังกฤษ/ตัวเลข และ Sukhumvit/Thonburi สำหรับภาษาไทย) */
     :root {
       --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Sukhumvit Set", "Thonburi", "Helvetica Neue", Arial, sans-serif;
     }
 
     body {
       font-family: var(--apple-font);
-      background-color: #F5F5F7; /* สีพื้นหลังมาตรฐานเว็บ Apple */
+      background-color: #F5F5F7;
       color: #1D1D1F;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       letter-spacing: -0.012em;
+      overflow-x: hidden;
     }
 
-    /* จัดตัวเลขให้กว้างเท่ากันแบบ Apple */
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    .apple-card {
-      background: #FFFFFF;
-      border-radius: 20px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
-      border: 1px solid rgba(0, 0, 0, 0.04);
-    }
-
+    /* Apple Glass Navbar */
     .apple-glass {
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
     }
+
+    /* Apple Card + Spring Hover Effect */
+    .apple-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    /* Motion: Fade Up Entrance */
+    @keyframes appleFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-apple-in {
+      opacity: 0;
+      animation: appleFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    .delay-4 { animation-delay: 0.32s; }
+
+    /* Motion: Ambient Floating Gradient Orb */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(15px, -12px) scale(1.05); }
+    }
+    .animate-orb {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    /* Motion: Smooth Progress Bar Fill */
+    .progress-bar-fill {
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Image Zoom on Hover */
+    .img-zoom {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.05);
+    }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen relative">
 
-  <!-- Top Navigation Bar (สไตล์ macOS / iOS) -->
+  <!-- Ambient Background Glow (Motion Graphic นุ่มๆ ด้านหลัง) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="animate-orb absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl"></div>
+    <div class="animate-orb absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-indigo-400/10 blur-3xl" style="animation-delay: -4s;"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
   <nav class="sticky top-0 z-40 apple-glass border-b border-black/[0.06]">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="h-7 w-7 rounded-lg bg-[#1D1D1F] flex items-center justify-center text-white">
+        <div class="h-7 w-7 rounded-lg bg-[#1D1D1F] flex items-center justify-center text-white shadow-sm">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
             <path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 01.359.852L12.982 9.75h7.268a.75.75 0 01.548 1.262l-10.5 11.25a.75.75 0 01-1.272-.71l1.992-7.302H3.75a.75.75 0 01-.548-1.262l10.5-11.25a.75.75 0 01.913-.143z" clip-rule="evenodd" />
           </svg>
@@ -55,7 +107,10 @@
 
       <div class="flex items-center gap-2.5">
         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E6E73] bg-black/[0.04] px-3 py-1 rounded-full">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#34C759]"></span>
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34C759] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#34C759]"></span>
+          </span>
           Live • 2026
         </span>
       </div>
@@ -63,33 +118,59 @@
   </nav>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-5 sm:px-8 py-10 space-y-8">
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8">
 
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#86868B] mb-1">Overview</p>
-        <h1 id="mainTitle" class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F]">สรุปผลการประเมิน</h1>
-        <p class="text-[#6E6E73] text-[15px] mt-1">ภาพรวมข้อมูล สถิติ และความคืบหน้าล่าสุด</p>
+    <!-- Hero Showcase Card (ส่วนแสดงรูปภาพหลัก + ข้อความต้อนรับ) -->
+    <section class="apple-card overflow-hidden animate-apple-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+        <!-- ฝั่งข้อความ -->
+        <div class="lg:col-span-7 p-7 sm:p-10 space-y-4">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#0071E3] bg-[#0071E3]/10 px-3 py-1 rounded-full">
+            Overview & Analytics
+          </span>
+          <h1 id="heroTitle" class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F] leading-tight">
+            สรุปผลการประเมินและภาพรวมระบบ
+          </h1>
+          <p id="heroSubtitle" class="text-[#6E6E73] text-[15px] leading-relaxed max-w-xl">
+            ติดตามตัวชี้วัดสำคัญ สถานะการดำเนินงาน และผลคะแนนรายหมวดหมู่ในหน้าเดียว ด้วยดีไซน์ที่เรียบง่ายและลื่นไหล
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="document.getElementById('dataSection').scrollIntoView({behavior: 'smooth'})"
+              class="px-5 py-2.5 text-xs font-semibold text-white bg-[#0071E3] hover:bg-[#0077ED] active:scale-95 transition rounded-full shadow-sm">
+              ดูรายการทั้งหมด
+            </button>
+            <button onclick="window.print()"
+              class="px-5 py-2.5 text-xs font-semibold text-[#1D1D1F] bg-[#F5F5F7] hover:bg-black/[0.07] active:scale-95 transition rounded-full">
+              พิมพ์รายงาน PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- ฝั่งรูปภาพ Cover (เปลี่ยนลิงก์รูปตรงตัวแปร HERO_IMAGE ใน script ด้านล่างได้เลย) -->
+        <div class="lg:col-span-5 h-60 sm:h-72 lg:h-full relative overflow-hidden group bg-slate-100">
+          <img id="heroImage"
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85"
+            alt="Dashboard Preview"
+            class="w-full h-full object-cover img-zoom">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 apple-glass px-4 py-2.5 rounded-2xl flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-semibold text-[#1D1D1F]">ประสิทธิภาพโดยรวม</p>
+              <p class="text-[10px] text-[#6E6E73]">อัปเดตข้อมูลล่าสุดอัตโนมัติ</p>
+            </div>
+            <span class="text-xs font-bold text-[#0071E3] tabular-nums">+12.4%</span>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="window.print()" class="px-4 py-2 text-xs font-medium text-[#1D1D1F] bg-white border border-black/10 rounded-full hover:bg-black/[0.02] transition">
-          พิมพ์รายงาน
-        </button>
-        <button class="px-4 py-2 text-xs font-medium text-white bg-[#0071E3] hover:bg-[#0077ED] transition rounded-full shadow-sm">
-          + เพิ่มรายการ
-        </button>
-      </div>
-    </div>
-
-    <!-- Stats Summary Cards -->
-    <section id="statsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+    <!-- Stats Summary Cards (ตัวเลขวิ่งขึ้นอัตโนมัติเมื่อเปิดหน้าเว็บ) -->
+    <section id="statsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-apple-in delay-1"></section>
 
     <!-- Main Content Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div id="dataSection" class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-apple-in delay-2">
       
-      <!-- Left 2 Columns: Data Table -->
+      <!-- Left 2 Columns: Data Table พร้อมรูป Thumbnail เล็กๆ -->
       <section class="lg:col-span-2 apple-card overflow-hidden flex flex-col">
         <div class="p-6 border-b border-black/[0.05] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -98,12 +179,12 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <select id="catFilter" class="px-3.5 py-2 bg-[#F5F5F7] rounded-xl text-xs font-medium text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3]">
+            <select id="catFilter" class="px-3.5 py-2 bg-[#F5F5F7] rounded-xl text-xs font-medium text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3] transition">
               <option value="ALL">ทุกหมวดหมู่</option>
             </select>
             <div class="relative">
               <input type="text" id="searchBox" placeholder="ค้นหา..."
-                class="pl-8 pr-3.5 py-2 bg-[#F5F5F7] rounded-xl text-xs text-[#1D1D1F] placeholder-[#86868B] focus:outline-none focus:ring-2 focus:ring-[#0071E3] w-40 sm:w-48">
+                class="pl-8 pr-3.5 py-2 bg-[#F5F5F7] rounded-xl text-xs text-[#1D1D1F] placeholder-[#86868B] focus:outline-none focus:ring-2 focus:ring-[#0071E3] w-40 sm:w-48 transition">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 text-[#86868B] absolute left-2.5 top-2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
               </svg>
@@ -130,52 +211,20 @@
         </div>
       </section>
 
-      <!-- Right 1 Column: Insights -->
+      <!-- Right 1 Column: Animated Progress Rings / Bars -->
       <section class="apple-card p-6 space-y-6">
         <div>
-          <h2 class="text-[17px] font-semibold text-[#1D1D1F]">เกณฑ์การวัดผล</h2>
-          <p class="text-xs text-[#86868B] mt-0.5">ระดับคะแนนมาตรฐาน</p>
+          <h2 class="text-[17px] font-semibold text-[#1D1D1F]">สัดส่วนคะแนนตามเกณฑ์</h2>
+          <p class="text-xs text-[#86868B] mt-0.5">แถบความคืบหน้าแบบเคลื่อนไหว</p>
         </div>
 
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between p-3.5 bg-[#F5F5F7] rounded-2xl">
-            <div class="flex items-center gap-3">
-              <span class="h-7 w-7 rounded-lg bg-[#34C759] text-white flex items-center justify-center text-xs font-bold">A</span>
-              <div>
-                <p class="text-[13px] font-semibold text-[#1D1D1F]">ดีเยี่ยม</p>
-                <p class="text-[11px] text-[#86868B] tabular-nums">90 – 100%</p>
-              </div>
-            </div>
-            <span class="text-xs font-medium text-[#34C759]">เกณฑ์สูง</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3.5 bg-[#F5F5F7] rounded-2xl">
-            <div class="flex items-center gap-3">
-              <span class="h-7 w-7 rounded-lg bg-[#0071E3] text-white flex items-center justify-center text-xs font-bold">B</span>
-              <div>
-                <p class="text-[13px] font-semibold text-[#1D1D1F]">ดีมาก</p>
-                <p class="text-[11px] text-[#86868B] tabular-nums">80 – 89%</p>
-              </div>
-            </div>
-            <span class="text-xs font-medium text-[#0071E3]">ผ่านเกณฑ์</span>
-          </div>
-
-          <div class="flex items-center justify-between p-3.5 bg-[#F5F5F7] rounded-2xl">
-            <div class="flex items-center gap-3">
-              <span class="h-7 w-7 rounded-lg bg-[#FF9500] text-white flex items-center justify-center text-xs font-bold">C</span>
-              <div>
-                <p class="text-[13px] font-semibold text-[#1D1D1F]">พอใช้</p>
-                <p class="text-[11px] text-[#86868B] tabular-nums">70 – 79%</p>
-              </div>
-            </div>
-            <span class="text-xs font-medium text-[#FF9500]">ควรพัฒนา</span>
-          </div>
-        </div>
+        <!-- Animated Progress Bars -->
+        <div id="progressList" class="space-y-4"></div>
 
         <div class="pt-4 border-t border-black/[0.05]">
           <h3 class="text-xs font-semibold text-[#1D1D1F] mb-2">สรุปภาพรวม</h3>
           <p class="text-xs text-[#6E6E73] leading-relaxed">
-            ภาพรวมการประเมินอยู่ในเกณฑ์ <span class="font-semibold text-[#1D1D1F]">ดีมาก (88.3%)</span> ระบบพร้อมสำหรับการขยายผลและเชื่อมต่อฐานข้อมูลในขั้นตอนถัดไป
+            ภาพรวมการประเมินอยู่ในเกณฑ์ <span class="font-semibold text-[#1D1D1F]">ดีมาก (88.3%)</span> ระบบแสดงผลพร้อมรูปภาพและแอนิเมชันรองรับทุกขนาดหน้าจอ
           </p>
         </div>
       </section>
@@ -184,34 +233,124 @@
   </main>
 
   <script>
+    // ==========================================
+    // 1. แก้ไขข้อมูลและลิงก์รูปภาพในส่วนนี้ได้เลยครับ
+    // ==========================================
     const APP_DATA = {
+      heroImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85",
+      
+      // ตัวเลขในการ์ดด้านบน (ใส่ targetNum เพื่อให้ตัวเลขวิ่งนับขึ้นอัตโนมัติ)
       stats: [
-        { label: "ประเมินแล้ว", val: "12 รายการ", note: "+3 สัปดาห์นี้", accent: "text-[#34C759]" },
-        { label: "คะแนนเฉลี่ย", val: "88.3%", note: "เกณฑ์ดีมาก", accent: "text-[#0071E3]" },
-        { label: "เสร็จสมบูรณ์", val: "9 / 12", note: "คืบหน้า 75%", accent: "text-[#1D1D1F]" },
-        { label: "ผู้ประเมินรวม", val: "24 คน", note: "ครบถ้วน 100%", accent: "text-[#5856D6]" }
+        { label: "ประเมินแล้ว", targetNum: 12, suffix: " รายการ", note: "+3 สัปดาห์นี้", accent: "text-[#34C759]" },
+        { label: "คะแนนเฉลี่ย", targetNum: 88.3, decimals: 1, suffix: "%", note: "เกณฑ์ดีมาก", accent: "text-[#0071E3]" },
+        { label: "ความคืบหน้า", targetNum: 75, suffix: "%", note: "เสร็จ 9 จาก 12", accent: "text-[#1D1D1F]" },
+        { label: "ผู้ประเมินรวม", targetNum: 24, suffix: " คน", note: "ครบถ้วน 100%", accent: "text-[#5856D6]" }
       ],
+
+      // แถบความคืบหน้าด้านขวา
+      progress: [
+        { label: "ดีเยี่ยม (90–100%)", percent: 94, color: "bg-[#34C759]" },
+        { label: "ดีมาก (80–89%)", percent: 85, color: "bg-[#0071E3]" },
+        { label: "พอใช้ (70–79%)", percent: 72, color: "bg-[#FF9500]" }
+      ],
+
+      // รายการในตาราง (เพิ่มรูปภาพเล็กๆ ให้แต่ละรายการได้ตรงช่อง img)
       items: [
-        { title: "ระบบแสดงผลหน้าเว็บ (UI/UX)", cat: "ดีไซน์", status: "เสร็จสิ้น", dot: "bg-[#34C759]", score: "94%", detail: "ดีไซน์คลีนสไตล์ Apple รองรับทุกหน้าจอ" },
-        { title: "ความเร็วในการโหลดข้อมูล", cat: "ประสิทธิภาพ", status: "เสร็จสิ้น", dot: "bg-[#34C759]", score: "91%", detail: "เปิดหน้าเว็บได้ต่ำกว่า 0.8 วินาที" },
-        { title: "ระบบตรวจสอบความปลอดภัย", cat: "ความปลอดภัย", status: "กำลังทำ", dot: "bg-[#FF9500]", score: "82%", detail: "ตั้งค่า HTTPS และตรวจสอบสิทธิ์" },
-        { title: "เชื่อมต่อข้อมูล Google Sheets", cat: "ระบบข้อมูล", status: "กำลังทำ", dot: "bg-[#FF9500]", score: "78%", detail: "เตรียม API บันทึกข้อมูลอัตโนมัติ" },
-        { title: "การทดสอบฟังก์ชันส่งฟอร์ม", cat: "การทดสอบ", status: "เสร็จสิ้น", dot: "bg-[#34C759]", score: "88%", detail: "จำลองการส่งข้อมูลเสร็จเรียบร้อย" },
-        { title: "คู่มือการใช้งานระบบ", cat: "เอกสาร", status: "รอดำเนินการ", dot: "bg-[#86868B]", score: "—", detail: "จัดทำเอกสารประกอบการประเมิน" }
+        {
+          title: "ระบบแสดงผลหน้าเว็บ (UI/UX)",
+          cat: "ดีไซน์",
+          status: "เสร็จสิ้น",
+          dot: "bg-[#34C759]",
+          score: "94%",
+          detail: "ดีไซน์คลีนสไตล์ Apple พร้อม Motion Graphic",
+          img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=200&q=80"
+        },
+        {
+          title: "ความเร็วในการโหลดข้อมูล",
+          cat: "ประสิทธิภาพ",
+          status: "เสร็จสิ้น",
+          dot: "bg-[#34C759]",
+          score: "91%",
+          detail: "เปิดหน้าเว็บได้ต่ำกว่า 0.8 วินาที",
+          img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=200&q=80"
+        },
+        {
+          title: "ระบบตรวจสอบความปลอดภัย",
+          cat: "ความปลอดภัย",
+          status: "กำลังทำ",
+          dot: "bg-[#FF9500]",
+          score: "82%",
+          detail: "ตั้งค่า HTTPS และตรวจสอบสิทธิ์",
+          img: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=200&q=80"
+        },
+        {
+          title: "เชื่อมต่อข้อมูล Google Sheets",
+          cat: "ระบบข้อมูล",
+          status: "กำลังทำ",
+          dot: "bg-[#FF9500]",
+          score: "78%",
+          detail: "เตรียม API บันทึกข้อมูลอัตโนมัติ",
+          img: "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=200&q=80"
+        }
       ]
     };
 
+    // ตั้งค่ารูป Hero
+    document.getElementById('heroImage').src = APP_DATA.heroImage;
+
+    // ฟังก์ชันตัวเลขวิ่งนับขึ้น (Number Counter Animation)
+    function animateValue(el, start, end, duration, decimals = 0, suffix = "") {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        // Ease-out cubic
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = (start + ease * (end - start)).toFixed(decimals);
+        el.textContent = current + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    // สร้างการ์ดตัวเลข
     const statsGrid = document.getElementById('statsGrid');
-    APP_DATA.stats.forEach(s => {
-      statsGrid.innerHTML += `
-        <div class="apple-card p-5">
-          <p class="text-xs font-medium text-[#86868B]">${s.label}</p>
-          <p class="text-2xl font-bold text-[#1D1D1F] mt-1.5 tabular-nums tracking-tight">${s.val}</p>
-          <p class="text-[11px] font-medium ${s.accent} mt-1.5">${s.note}</p>
-        </div>
+    APP_DATA.stats.forEach((s, idx) => {
+      const card = document.createElement('div');
+      card.className = 'apple-card p-5';
+      card.innerHTML = `
+        <p class="text-xs font-medium text-[#86868B]">${s.label}</p>
+        <p id="stat-val-${idx}" class="text-2xl font-bold text-[#1D1D1F] mt-1.5 tabular-nums tracking-tight">0</p>
+        <p class="text-[11px] font-medium ${s.accent} mt-1.5">${s.note}</p>
       `;
+      statsGrid.appendChild(card);
+      setTimeout(() => {
+        animateValue(document.getElementById(`stat-val-${idx}`), 0, s.targetNum, 1200, s.decimals || 0, s.suffix);
+      }, 200 + idx * 100);
     });
 
+    // สร้างแถบ Progress แบบเคลื่อนไหว
+    const progressList = document.getElementById('progressList');
+    APP_DATA.progress.forEach((p, idx) => {
+      progressList.innerHTML += `
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-[#1D1D1F]">${p.label}</span>
+            <span class="text-[#86868B] tabular-nums">${p.percent}%</span>
+          </div>
+          <div class="w-full h-2 bg-[#F5F5F7] rounded-full overflow-hidden">
+            <div id="prog-${idx}" class="h-full ${p.color} rounded-full progress-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => {
+        document.getElementById(`prog-${idx}`).style.width = p.percent + '%';
+      }, 400 + idx * 150);
+    });
+
+    // ตัวกรองหมวดหมู่
     const catFilter = document.getElementById('catFilter');
     [...new Set(APP_DATA.items.map(i => i.cat))].forEach(c => {
       const opt = document.createElement('option');
@@ -220,6 +359,7 @@
       catFilter.appendChild(opt);
     });
 
+    // แสดงตารางพร้อมรูปภาพย่อ (Thumbnail)
     function render() {
       const search = document.getElementById('searchBox').value.toLowerCase();
       const cat = catFilter.value;
@@ -241,10 +381,17 @@
 
       filtered.forEach(i => {
         tbody.innerHTML += `
-          <tr class="hover:bg-[#F5F5F7]/60 transition">
+          <tr class="hover:bg-[#F5F5F7]/70 transition group">
             <td class="py-4 px-6">
-              <p class="font-semibold text-[#1D1D1F]">${i.title}</p>
-              <p class="text-[11px] text-[#86868B] mt-0.5">${i.detail}</p>
+              <div class="flex items-center gap-3.5">
+                <div class="h-11 w-11 rounded-xl overflow-hidden bg-slate-100 shrink-0 border border-black/[0.05]">
+                  <img src="${i.img}" alt="${i.title}" class="w-full h-full object-cover img-zoom">
+                </div>
+                <div>
+                  <p class="font-semibold text-[#1D1D1F]">${i.title}</p>
+                  <p class="text-[11px] text-[#86868B] mt-0.5">${i.detail}</p>
+                </div>
+              </div>
             </td>
             <td class="py-4 px-6">
               <span class="px-2.5 py-1 bg-[#F5F5F7] text-[#1D1D1F] rounded-lg text-[11px] font-medium">${i.cat}</span>
